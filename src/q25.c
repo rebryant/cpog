@@ -127,7 +127,7 @@ static void q25_check(int id, unsigned dcount) {
 // Clear specified number of digits in workspace.  And set as length
 static void q25_clear_digits(int id, unsigned len) {
     q25_check(id, len);
-    memset(digit_buffer[WID], 0, len * sizeof(uint32_t));
+    memset(digit_buffer[id], 0, len * sizeof(uint32_t));
     working_val[id].dcount = len;
 }
 
@@ -157,7 +157,7 @@ static void q25_reduce_multiple(int id, uint32_t p2, uint32_t p5, uint32_t n) {
     while ((word = digit_buffer[id][0])  % n == 0) {
 	int pwr = 0;
 	uint64_t scale = 1;
-	while (scale <= Q25_RADIX && word % (scale * n) == 0) {
+	while (pwr < Q25_DIGITS && word % (scale * n) == 0) {
 	    pwr ++;
 	    scale *= n;
 	}
